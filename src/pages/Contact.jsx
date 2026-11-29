@@ -112,8 +112,7 @@ export default function Contact() {
   return (
     <>
       <Hero label="Contact · Super Bright Labs" title="Get In Touch"
-        subtitle="Have a question about our products, need a bulk quote, or want to discuss your packaging requirements? We're here to help."
-        image="/images/indu.png" />
+        subtitle="Have a question about our products, need a bulk quote, or want to discuss your packaging requirements? We're here to help." />
 
       <section 
         className="px-8 md:px-12 py-14 bg-cover bg-center bg-no-repeat"
@@ -349,7 +348,7 @@ export default function Contact() {
                   </>
                 ),
                 label: 'Email',
-                value: 'himanshu.chand@bcah.christuniversity.in',
+                value: 'sales@sbeco.in',
                 detail: 'We typically respond within 24 hours'
               },
               {

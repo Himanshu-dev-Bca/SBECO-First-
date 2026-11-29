@@ -3,34 +3,41 @@ export default function Hero({ label, title, subtitle, children, image, imageBle
 
   return (
     <section className="bg-black text-white relative overflow-hidden flex flex-col justify-center min-h-[400px]">
-      {/* Background Image with smooth cinematic gradient blend */}
+      {/* Background Image with seamless gradient blend into bg-black (#111827) */}
       {image && (
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          <div className="absolute inset-0 w-full md:w-[70%] lg:w-[60%] h-full right-0 ml-auto">
+          <div className="absolute inset-0 w-full md:w-[75%] lg:w-[65%] h-full right-0 ml-auto">
             <img
               src={image}
               alt="Industrial background"
               className={`w-full h-full object-cover object-[center_30%] ${
-                isLightImageBlend ? 'opacity-95' : 'opacity-70'
+                isLightImageBlend ? 'opacity-80' : 'opacity-50'
               }`}
             />
-            {/* Multi-directional seamless feathering and blending into dark hero background */}
+            {/* Left edge — primary feather into the bg-black color */}
             <div className={`absolute inset-0 ${
               isLightImageBlend
-                ? 'bg-gradient-to-r from-black via-black/35 to-transparent'
-                : 'bg-gradient-to-r from-black via-black/70 to-transparent'
+                ? 'bg-gradient-to-r from-[#111827] via-[#111827]/60 to-transparent'
+                : 'bg-gradient-to-r from-[#111827] via-[#111827]/80 to-[#111827]/10'
             }`} />
-            {isLightImageBlend ? (
-              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
-            ) : (
-              <>
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60" />
-              </>
-            )}
-            <div className="absolute inset-0 bg-gradient-to-l from-black/20 via-transparent to-transparent" />
-            {/* Subtle warm industrial ambient glow */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-accent/10 via-transparent to-amber-500/5 mix-blend-screen" />
+            {/* Top edge */}
+            <div className={`absolute inset-0 ${
+              isLightImageBlend
+                ? 'bg-gradient-to-b from-[#111827]/40 via-transparent to-transparent'
+                : 'bg-gradient-to-b from-[#111827]/70 via-transparent to-[#111827]/20'
+            }`} />
+            {/* Bottom edge */}
+            <div className={`absolute inset-0 ${
+              isLightImageBlend
+                ? 'bg-gradient-to-t from-[#111827]/50 via-transparent to-transparent'
+                : 'bg-gradient-to-t from-[#111827] via-[#111827]/30 to-transparent'
+            }`} />
+            {/* Right edge — gentle fade so the image doesn't have a hard cut */}
+            <div className="absolute inset-0 bg-gradient-to-l from-[#111827]/30 via-transparent to-transparent" />
+            {/* Overall color tint to unify the image with the background */}
+            <div className="absolute inset-0 bg-[#111827]/25" />
+            {/* Subtle warm accent glow */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-accent/8 via-transparent to-amber-500/3 mix-blend-screen" />
           </div>
         </div>
       )}

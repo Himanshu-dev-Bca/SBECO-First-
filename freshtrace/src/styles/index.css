@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-space-950: #04060a;
+  --color-space-900: #080c14;
+  --color-space-850: #0c121e;
+  --color-space-800: #111a2a;
+  --color-space-700: #1b263b;
+  --color-atmos-blue: #4db2ff;
+  --color-atmos-blue-glow: rgba(77, 178, 255, 0.16);
+  --color-twilight-orange: #bc490b;
+  --color-twilight-glow: rgba(188, 73, 11, 0.18);
+  --color-champagne-gold: #d4b483;
+  --color-champagne-light: #f3dbb3;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  --bg-deep-space: #04060a;
+  --accent-atmos: #4db2ff;
+  --accent-twilight: #bc490b;
+  --accent-gold: #d4b483;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-highlight: rgba(77, 178, 255, 0.2);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-deep-space);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tabular figures for numbers, timestamps, and sensor telemetry */
+.font-mono, [data-tabular] {
+  font-feature-settings: 'tnum' 1, 'zero' 1;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+/* Authentic Enterprise Glass Surfaces (Refined & subtle, not over-blurred) */
+.glass-panel {
+  background: rgba(10, 16, 26, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(77, 178, 255, 0.3);
+  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.6), 0 0 16px -2px rgba(77, 178, 255, 0.08);
+}
+
+/* Subtle architectural dot grid for industrial data background */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Champagne CTA Button - Tactile & Crisp */
+.btn-gold {
+  background: linear-gradient(180deg, #f0d5a8 0%, #d4b483 100%);
+  color: #04060a;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px -2px rgba(212, 180, 131, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 6px 24px 0 rgba(212, 180, 131, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Custom crisp scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #04060a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(77, 178, 255, 0.4);
+}
