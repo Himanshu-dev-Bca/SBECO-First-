@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import HCaptcha from '@hcaptcha/react-hcaptcha';
 import Hero from '../components/Hero';
 
 export default function Contact() {
+  const captchaRef = useRef(null);
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [errors, setErrors] = useState({});
+  const [hcaptchaToken, setHcaptchaToken] = useState('');
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -48,6 +51,10 @@ export default function Contact() {
       newErrors.mobile = 'Please enter a valid mobile number (10+ digits)';
     }
 
+    if (!hcaptchaToken) {
+      newErrors.hcaptcha = 'Please complete the security verification';
+    }
+
     return newErrors;
   };
 
@@ -59,7 +66,8 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = async () => {
+  const onSubmit = async (event) => {
+    event.preventDefault();
     const newErrors = validateForm();
     setErrors(newErrors);
 
@@ -70,25 +78,23 @@ export default function Contact() {
     setSending(true);
 
     try {
-      const response = await fetch('/.netlify/functions/contact', {
+      const formData = new FormData(event.target);
+      formData.append('access_key', '50032f97-447d-42ce-9d87-5f6a8ec31294');
+      formData.set('subject', `SBECO: ${form.subject || 'General Enquiry'} — from ${form.name}`);
+      formData.set('h-captcha-response', hcaptchaToken);
+
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          mobile: form.mobile,
-          company: form.company,
-          subject: form.subject,
-          message: form.message,
-        }),
+        body: formData,
       });
 
       const data = await response.json();
 
       if (data.success) {
         setSubmitted(true);
+        event.target.reset();
+        captchaRef.current?.resetCaptcha();
+        setHcaptchaToken('');
         setForm({
           name: '',
           email: '',
@@ -98,11 +104,11 @@ export default function Contact() {
           message: '',
         });
       } else {
-        console.error("API Error:", data);
+        console.error('API Error:', data);
         setErrors({ general: data.message || 'Something went wrong. Please try again or contact us directly.' });
       }
     } catch (err) {
-      console.error("Network Error:", err);
+      console.error('Network Error:', err);
       setErrors({ general: 'Network error. Please check your connection and try again.' });
     } finally {
       setSending(false);
@@ -122,7 +128,7 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8">
           <div>
             {!submitted ? (
-              <div className="border border-gray-200 bg-white p-9 animate-fade-up">
+              <form onSubmit={onSubmit} noValidate className="border border-gray-200 bg-white p-9 animate-fade-up">
                 {/* Full Name */}
                 <div className="mb-6">
                   <label className="block text-[10px] font-bold tracking-[.12em] uppercase text-gray-400 mb-2">
@@ -130,6 +136,8 @@ export default function Contact() {
                   </label>
                   <input
                     type="text"
+                    name="name"
+                    required
                     value={form.name}
                     onChange={e => handleInputChange('name', e.target.value)}
                     placeholder="Enter your name"
@@ -155,6 +163,7 @@ export default function Contact() {
                     </label>
                     <input
                       type="email"
+                      name="email"
                       value={form.email}
                       onChange={e => handleInputChange('email', e.target.value)}
                       placeholder="your@email.com"
@@ -178,6 +187,7 @@ export default function Contact() {
                     </label>
                     <input
                       type="tel"
+                      name="phone"
                       value={form.mobile}
                       onChange={e => handleInputChange('mobile', e.target.value)}
                       placeholder="+91 9XXXXX XXXXX"
@@ -213,6 +223,7 @@ export default function Contact() {
                   </label>
                   <input
                     type="text"
+                    name="company"
                     value={form.company}
                     onChange={e => handleInputChange('company', e.target.value)}
                     placeholder="Your company name"
@@ -226,6 +237,8 @@ export default function Contact() {
                     Subject <span className="text-red-500">*</span>
                   </label>
                   <select
+                    name="topic"
+                    required
                     value={form.subject}
                     onChange={e => handleInputChange('subject', e.target.value)}
                     className={`w-full border px-4 py-3.5 text-[13px] text-black bg-white outline-none transition-all appearance-none cursor-pointer ${
@@ -254,6 +267,8 @@ export default function Contact() {
                     Message <span className="text-red-500">*</span>
                   </label>
                   <textarea
+                    name="message"
+                    required
                     value={form.message}
                     onChange={e => handleInputChange('message', e.target.value)}
                     placeholder="Tell us how we can help..."
@@ -279,9 +294,32 @@ export default function Contact() {
                   </div>
                 )}
 
+                {/* hCaptcha Verification (Web3Forms) */}
+                <div className="mb-6">
+                  <label className="block text-[10px] font-bold tracking-[.12em] uppercase text-gray-400 mb-2">
+                    Security Verification <span className="text-red-500">*</span>
+                  </label>
+                  <HCaptcha
+                    ref={captchaRef}
+                    sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
+                    reCaptchaCompat={false}
+                    onVerify={(token) => {
+                      setHcaptchaToken(token);
+                      if (errors.hcaptcha) setErrors({ ...errors, hcaptcha: '' });
+                    }}
+                    onExpire={() => setHcaptchaToken('')}
+                    onError={() => setHcaptchaToken('')}
+                  />
+                  {errors.hcaptcha && (
+                    <div className="text-[11px] text-red-600 mt-1.5 flex items-center gap-1.5 animate-slide-down">
+                      <span>⚠</span> {errors.hcaptcha}
+                    </div>
+                  )}
+                </div>
+
                 {/* Submit Button */}
                 <button
-                  onClick={handleSubmit}
+                  type="submit"
                   disabled={sending}
                   className={`inline-flex items-center gap-2.5 px-8 py-3.5 bg-accent text-white text-[11px] font-bold tracking-[.12em] uppercase border-none cursor-pointer transition-all ${
                     sending
@@ -297,7 +335,7 @@ export default function Contact() {
                     <>Submit Request →</>
                   )}
                 </button>
-              </div>
+              </form>
             ) : (
               <div className="border border-l-4 border-l-emerald-500 border-gray-200 bg-white p-10 text-center animate-fade-up">
                 <div className="text-5xl mb-4">✓</div>

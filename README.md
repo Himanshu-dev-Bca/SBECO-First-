@@ -4,7 +4,7 @@
 [![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![React Router](https://img.shields.io/badge/React_Router-v7-CA4245?style=flat-square&logo=react-router&logoColor=white)](https://reactrouter.com/)
-[![Netlify](https://img.shields.io/badge/Deployed_on-Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)](https://www.netlify.com/)
+[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
 
 Official web portal and digital product catalogue for **Super Bright Engineering Company (SBECO)** — a premier industrial supplier and authorized stockist delivering reliable solutions in strapping, nailing, stapling, packaging consumables, power tools, and facility management equipment across India.
 
@@ -22,7 +22,7 @@ Official web portal and digital product catalogue for **Super Bright Engineering
   - [Local Development](#local-development)
   - [Building for Production](#building-for-production)
   - [Linting](#linting)
-- [Deployment & Serverless Backend](#-deployment--serverless-backend)
+- [Deployment & Contact Form](#-deployment--contact-form)
 - [Product Categories Covered](#-product-categories-covered)
 - [Contact & Support](#-contact--support)
 
@@ -36,7 +36,7 @@ This modern web application offers an interactive, responsive, and performant di
 - Browse extensive industrial product catalogs with hierarchical navigation and deep-search filters.
 - View high-resolution product imagery with interactive zoom / lightbox modals.
 - Explore company history, milestone timelines, technical articles, and video demonstrations.
-- Request quotations and submit inquiries through a validated contact flow backed by serverless functions.
+- Request quotations and submit inquiries through a validated contact flow powered by Web3Forms.
 
 ---
 
@@ -54,7 +54,7 @@ This modern web application offers an interactive, responsive, and performant di
 - **⏳ Our Journey Interactive Timeline**: Visual milestones showcasing the company’s evolution (`/about/journey`).
 - **✉️ Validated Inquiry & Quotation Form**:
   - Flexible contact validation (Email OR Phone support with real-time feedback).
-  - Serverless Netlify function backend (`netlify/functions/contact.js`) for reliable processing.
+  - Direct submission via Web3Forms API (`VITE_WEB3FORMS_KEY`).
 - **📱 Responsive & Accessible**: Optimized for all form factors (smartphones, tablets, and desktop workstations).
 
 ---
@@ -67,7 +67,8 @@ This modern web application offers an interactive, responsive, and performant di
 | **Build Tooling & Bundler** | [Vite 8](https://vitejs.dev/) |
 | **Routing** | [React Router v7](https://reactrouter.com/) |
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) with `@tailwindcss/vite` |
-| **Serverless Functions** | [Netlify Functions](https://docs.netlify.com/functions/overview/) |
+| **Form Delivery** | [Web3Forms](https://web3forms.com/) |
+| **Hosting** | [Vercel](https://vercel.com/) |
 | **Linting & Code Quality** | [ESLint](https://eslint.org/) |
 
 ---
@@ -76,9 +77,6 @@ This modern web application offers an interactive, responsive, and performant di
 
 ```plaintext
 sbeco-react/
-├── netlify/
-│   └── functions/
-│       └── contact.js          # Netlify serverless function for contact submissions
 ├── public/
 │   ├── images/                 # Product photos, category banners, brand assets
 │   └── favicon.ico
@@ -111,7 +109,8 @@ sbeco-react/
 │   ├── App.jsx                 # Application entry point & router configuration
 │   ├── index.css               # Global styling & Tailwind directives
 │   └── main.jsx                # React DOM root render
-├── netlify.toml                # Netlify build & redirect configuration
+├── vercel.json                 # Vercel SPA rewrite configuration
+├── .env.example                # Example environment variables
 ├── package.json                # Project dependencies and npm scripts
 ├── vite.config.js              # Vite configuration
 └── README.md
@@ -170,16 +169,15 @@ npm run lint
 
 ---
 
-## ☁️ Deployment & Serverless Backend
+## ☁️ Deployment & Contact Form
 
-The project is preconfigured for continuous deployment via **Netlify**:
+The project is preconfigured for deployment on **Vercel**:
 
-- **Build Configuration**: Defined in `netlify.toml`:
-  - Build command: `npm run build`
-  - Publish directory: `dist`
-  - Single-Page Application (SPA) redirect rule: `/* -> /index.html 200`
-- **Serverless API**:
-  - The contact form communicates with `/.netlify/functions/contact` to safely process customer inquiries and quotes.
+- **Build & Routing Configuration**: Defined in `vercel.json`:
+  - Single-Page Application (SPA) rewrite rule: `/(.*) -> /index.html`
+- **Contact Form (Web3Forms)**:
+  - The contact form submits directly to `https://api.web3forms.com/submit`.
+  - Set `VITE_WEB3FORMS_KEY` in your local `.env` file (see `.env.example`) and in your Vercel Project Environment Variables.
 
 ---
 
